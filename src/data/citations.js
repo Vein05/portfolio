@@ -4,6 +4,16 @@
 // it anywhere.
 
 export const citations = {
+  "gemma4-wrong-fixes": {
+    label: "Neither Gemma 4 nor the Existing Tests Catch Wrong Fixes (alphaXiv 2026)",
+    bibtex: `@misc{panthi2026gemmawrongfixes,
+  title     = {Neither {Gemma} 4 nor the Existing Tests Catch Wrong Fixes},
+  author    = {Panthi, Sugam and Abdelfattah, Rabab},
+  year      = {2026},
+  publisher = {alphaXiv},
+  url       = {https://www.alphaxiv.org/abs/2612.gemma-wrong-fixes-test-verification}
+}`,
+  },
   "lapse": {
     label: "Memory Consolidation Flattens the Temporal Shape of User Facts (arXiv 2026)",
     bibtex: `@misc{panthi2026lapse,
