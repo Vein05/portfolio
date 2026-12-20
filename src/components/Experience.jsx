@@ -10,7 +10,7 @@ export const experiences = [
       status: "upcoming"
     },
     {
-      title: "Co-Founder & CTO",
+      title: "Co-Founder",
       company: "MagnoliaEd LLC",
       companyLink: "https://magnoliaed.ai",
       period: "Apr 2025 – Present",
