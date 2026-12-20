@@ -3,14 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { papers } from '../components/Papers.jsx';
 import { experiences } from '../components/Experience.jsx';
 import { items as projects } from '../components/Projects.jsx';
-import { honors } from '../components/Honors.jsx';
+import { honors, reviewing } from '../components/Honors.jsx';
 import { skillGroups } from '../components/Skills.jsx';
 import { citations } from '../data/citations.js';
 import { news } from '../data/news.js';
 import ResearchRange from '../components/ResearchRange.jsx';
 
-// venue from tag ("Research Paper · EMNLP Findings 2026" → "EMNLP Findings 2026")
-const venue = (tag: string) => tag.split('·').pop()?.trim() ?? tag;
+// venue from tag ("Research Paper: EMNLP Findings 2026" → "EMNLP Findings 2026")
+const venue = (tag: string) => tag.split(':').pop()?.trim() ?? tag;
 const authorsOf = (p: { details?: string[] }) =>
   p.details?.find((d) => d.startsWith('Authors:'))?.replace('Authors: ', '') ?? 'Sugam Panthi';
 
@@ -56,7 +56,8 @@ const lastUpdated = new Date().toLocaleDateString('en-US', { month: 'long', year
           <h1 class="text-2xl font-bold">Sugam Panthi</h1>
           <p class="mt-2 text-ink-muted">
             Co-founder @ <a href="https://magnoliaed.ai" target="_blank" rel="noopener noreferrer" class="text-ink-blue hover:underline">MagnoliaEd</a>
-            · Research Assistant @ <a href="https://www.usm.edu/" target="_blank" rel="noopener noreferrer" class="text-ink-blue hover:underline">The University of Southern Mississippi</a>
+            and Research Assistant @ <a href="https://www.usm.edu/" target="_blank" rel="noopener noreferrer" class="text-ink-blue hover:underline">The University of Southern Mississippi</a>.
+            Incoming Research Intern @ <a href="https://www.microsoft.com/en-us/research/" target="_blank" rel="noopener noreferrer" class="text-ink-blue hover:underline">Microsoft Research</a>, summer 2027.
           </p>
           <p class="mt-3">
             I work on LLM memory and evaluation, and on how people interact with LLMs.
@@ -124,23 +125,20 @@ const lastUpdated = new Date().toLocaleDateString('en-US', { month: 'long', year
             <li>
               <a href={p.link} target="_blank" rel="noopener noreferrer" class="font-medium text-ink-blue hover:underline">{p.title}</a>
               <div class="text-sm text-ink-muted">
-                {authorsOf(p)} ·
+                {authorsOf(p)}.
                 {venue(p.tag).startsWith('arXiv') ? (
                   <span> {venue(p.tag)}</span>
                 ) : (
                   <span class="bg-ink-blue/10 px-1 font-medium text-ink-dark">{venue(p.tag)}</span>
-                )}
-                {arxivId(p.link) ? (
-                  <span> · <a href={p.link} target="_blank" rel="noopener noreferrer" class="text-ink-blue hover:underline">arXiv:{arxivId(p.link)}</a>
-                    · <a href={`https://arxiv.org/pdf/${arxivId(p.link)}`} target="_blank" rel="noopener noreferrer" class="text-ink-blue hover:underline">PDF</a></span>
+                )}{arxivId(p.link) ? (
+                  <span>, <a href={p.link} target="_blank" rel="noopener noreferrer" class="text-ink-blue hover:underline">arXiv:{arxivId(p.link)}</a>,
+                    <a href={`https://arxiv.org/pdf/${arxivId(p.link)}`} target="_blank" rel="noopener noreferrer" class="text-ink-blue hover:underline">PDF</a></span>
                 ) : (
-                  <span> · <a href={p.link} target="_blank" rel="noopener noreferrer" class="text-ink-blue hover:underline">{p.linkLabel ?? 'Read'}</a></span>
-                )}
-                {p.posterHref && (
-                  <span> · <a href={p.posterHref} target="_blank" rel="noopener noreferrer" class="text-ink-blue hover:underline">Poster</a></span>
-                )}
-                {p.citeKey && citations[p.citeKey] && (
-                  <span> · <details class="inline">
+                  <span>, <a href={p.link} target="_blank" rel="noopener noreferrer" class="text-ink-blue hover:underline">{p.linkLabel ?? 'Read'}</a></span>
+                )}{p.posterHref && (
+                  <span>, <a href={p.posterHref} target="_blank" rel="noopener noreferrer" class="text-ink-blue hover:underline">Poster</a></span>
+                )}{p.citeKey && citations[p.citeKey] && (
+                  <span>, <details class="inline">
                     <summary class="inline cursor-pointer list-none text-ink-blue hover:underline [&::-webkit-details-marker]:hidden">BibTeX</summary>
                     <pre class="mt-2 overflow-x-auto border border-border-paper bg-paper-surface p-3 text-xs leading-snug text-ink-dark">{citations[p.citeKey].bibtex}</pre>
                   </details></span>
@@ -185,8 +183,20 @@ const lastUpdated = new Date().toLocaleDateString('en-US', { month: 'long', year
         <ul class="space-y-2">
           {honors.map((h) => (
             <li>
-              <span class="font-medium">{h.title}</span>
+              <span class="font-medium">{h.type === 'Finalist' ? `Finalist, ${h.title}` : h.title}</span>
               <span class="text-ink-muted"> — <a href={h.link} target="_blank" rel="noopener noreferrer" class="text-ink-blue hover:underline">{h.organization}</a></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="mb-4 border-b border-border-paper pb-1 text-lg font-bold">Reviewing</h2>
+        <ul class="space-y-2">
+          {reviewing.map((r) => (
+            <li>
+              <span class="font-medium">{r.role}</span>
+              <span class="text-ink-muted"> — {r.venues}</span>
             </li>
           ))}
         </ul>
@@ -196,8 +206,16 @@ const lastUpdated = new Date().toLocaleDateString('en-US', { month: 'long', year
         <h2 class="mb-4 border-b border-border-paper pb-1 text-lg font-bold">Service</h2>
         <ul class="space-y-2">
           <li>
-            <span class="font-medium">Executive member</span>,
-            <span class="text-ink-muted">GDG on Campus, The University of Southern Mississippi</span>
+            <span class="font-medium">Head of Entrepreneurship Initiatives</span>,
+            <span class="text-ink-muted">GDG on Campus, The University of Southern Mississippi — 2025 – present</span>
+          </li>
+          <li>
+            <span class="font-medium">Executive Officer and Spokesperson</span>,
+            <span class="text-ink-muted">Nepalese Students Association, The University of Southern Mississippi — 2025 – 2026</span>
+          </li>
+          <li>
+            <span class="font-medium">Participant</span>,
+            <span class="text-ink-muted">CRA UR2PhD Undergraduate Research Training Course — Fall 2026</span>
           </li>
         </ul>
       </section>
@@ -215,9 +233,9 @@ const lastUpdated = new Date().toLocaleDateString('en-US', { month: 'long', year
       </section>
 
       <footer class="border-t border-border-paper pt-3 text-sm text-ink-muted">
-        © Sugam Panthi · Hattiesburg, MS · <a href="/" class="text-ink-blue hover:underline">full site</a>
-        · <a href="/CV.pdf" class="text-ink-blue hover:underline">CV</a>
-        · <a href="/Resume.pdf" class="text-ink-blue hover:underline">résumé</a>
+        © Sugam Panthi, Hattiesburg, MS. <a href="/" class="text-ink-blue hover:underline">full site</a>,
+        <a href="/CV.pdf" class="text-ink-blue hover:underline">CV</a>,
+        <a href="/Resume.pdf" class="text-ink-blue hover:underline">résumé</a>
         <span class="block mt-1">Last updated {lastUpdated}.</span>
       </footer>
     </div>

@@ -46,7 +46,7 @@ const Thumb = {
       <path d="M116 97 q14 -12 14 -22" fill="none" stroke="rgb(var(--color-ink-blue))" strokeWidth="1.2" opacity="0.55" strokeDasharray="3 2" />
       <path d="M127 78 l3 -6 l3 6" fill="none" stroke="rgb(var(--color-ink-blue))" strokeWidth="1.2" opacity="0.55" />
       <text x="22" y="126" fontFamily="monospace" fontSize="8" fill="rgb(var(--color-ink-muted))" opacity="0.75">
-        Paste · Seam · Absorption
+        Paste, Seam, Absorption
       </text>
     </svg>
   ),
@@ -66,7 +66,7 @@ const Thumb = {
       <rect x="150" y="98" width="34" height="30" rx="2" fill="none" stroke="rgb(var(--color-ink-blue))" strokeWidth="1.2" opacity="0.45" />
       <line x1="167" y1="98" x2="167" y2="128" stroke="rgb(var(--color-ink-blue))" strokeWidth="1" opacity="0.35" />
       <text x="22" y="126" fontFamily="monospace" fontSize="8" fill="rgb(var(--color-ink-muted))" opacity="0.75">
-        Tools · Receipts · Recovery
+        Tools, Receipts, Recovery
       </text>
     </svg>
   ),
@@ -84,7 +84,7 @@ const Thumb = {
         </g>
       ))}
       <text x="22" y="116" fontFamily="monospace" fontSize="9" fill="rgb(var(--color-ink-muted))" opacity="0.75">
-        Raw · Source · Canonical
+        Raw, Source, Canonical
       </text>
       <text x="22" y="130" fontFamily="monospace" fontSize="8" fill="rgb(var(--color-ink-muted))" opacity="0.6">
         Fixed-output audit
@@ -112,7 +112,7 @@ const Thumb = {
         <circle key={i} cx={52 + i * 38} cy={[78, 56, 62, 46][i]} r="3" fill="rgb(var(--color-ink-dark))" opacity={0.25 + i * 0.06} />
       ))}
       <text x="22" y="116" fontFamily="monospace" fontSize="9" fill="rgb(var(--color-ink-muted))" opacity="0.75">
-        RAG · Compression · Readers
+        RAG, Compression, Readers
       </text>
       <text x="22" y="130" fontFamily="monospace" fontSize="8" fill="rgb(var(--color-ink-muted))" opacity="0.6">
         Reader scaling audit
@@ -127,7 +127,7 @@ export const papers = [
     thumb: "Flatten",
     anchorId: "research-lapse",
     citeKey: "lapse",
-    tag: "Research Paper · arXiv 2026",
+    tag: "Research Paper: arXiv 2026",
     summary: "Memory writers store \"I am driving a Peugeot\" as \"The user drives a Peugeot\" and lose the cue that the fact may not last. On LAPSE, three writers flattened the progressive but kept its simple-present match in 244 of 381 pairs, never the reverse; mem0, Graphiti, and Letta do it too.",
     link: "https://arxiv.org/abs/2609.36457",
     linkLabel: "Read on arXiv",
@@ -147,7 +147,7 @@ export const papers = [
     thumb: "Seam",
     anchorId: "research-seam",
     citeKey: "seam",
-    tag: "Research Paper · arXiv 2026",
+    tag: "Research Paper: arXiv 2026",
     summary: "Users paste text and keep typing below it; chat interfaces flatten both into one string. SEAM measures how often 20 models absorb the trailing remark into the pasted artifact: 7.7% to 66.7% at a bare newline. A blank line does not help; explicit boundary markers cut absorption in 19 of 20 models.",
     link: "https://arxiv.org/abs/2610.04210",
     linkLabel: "Read on arXiv",
@@ -167,7 +167,7 @@ export const papers = [
     thumb: "OutcomeMonitor",
     anchorId: "research-outcome-monitors",
     citeKey: "outcome-monitors",
-    tag: "Research Paper · arXiv 2026",
+    tag: "Research Paper: arXiv 2026",
     summary: "Introduces outcome monitors that detect silent tool failures against contracts mined from task-disjoint traces, then attach a nonbinding receipt naming the violated property and public recovery tools. Raises ToolMaze completion from 10.9% to 28.1%.",
     link: "https://arxiv.org/abs/2608.19303",
     linkLabel: "Read on arXiv",
@@ -187,7 +187,7 @@ export const papers = [
     thumb: "ReaderScaling",
     anchorId: "research-rag-compression",
     citeKey: "rag-compression",
-    tag: "Research Paper · arXiv 2026",
+    tag: "Research Paper: arXiv 2026",
     summary: "Shows that fixed RAG compression can raise average accuracy while hiding most of a reader upgrade: on HotpotQA, one stored RECOMP output shrinks a 31.8-point gap between the lowest- and highest-scoring readers to 7.8 points.",
     link: "https://arxiv.org/abs/2606.21807",
     linkLabel: "Read on arXiv",
@@ -207,7 +207,7 @@ export const papers = [
     thumb: "TargetChoice",
     anchorId: "research-conversational-memory",
     citeKey: "memory-targets",
-    tag: "Research Paper · EMNLP Findings 2026",
+    tag: "Research Paper: EMNLP Findings 2026",
     summary: "Shows how LLM memory benchmark conclusions can flip when the ranked retrieval output stays fixed and only the credited scoring target changes.",
     link: "https://arxiv.org/abs/2605.24060",
     linkLabel: "Read on arXiv",

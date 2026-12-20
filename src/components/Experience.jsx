@@ -2,6 +2,14 @@ import React from 'react';
 
 export const experiences = [
     {
+      title: "Research Intern (incoming)",
+      company: "Microsoft Research",
+      companyLink: "https://www.microsoft.com/en-us/research/",
+      period: "Summer 2027",
+      achievements: [],
+      status: "upcoming"
+    },
+    {
       title: "Co-Founder & CTO",
       company: "MagnoliaEd LLC",
       companyLink: "https://magnoliaed.ai",

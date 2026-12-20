@@ -14,9 +14,24 @@ const typeConfig = {
   Developer: {
     icon: Code,
   },
+  Finalist: {
+    icon: Trophy,
+  },
 };
 
 export const honors = [
+  {
+    type: "Finalist",
+    title: "Outstanding Undergraduate Researcher Award 2026-27",
+    organization: "Computing Research Association (CRA)",
+    link: "https://cra.org/about/awards/outstanding-undergraduate-researcher-award/"
+  },
+  {
+    type: "Grant",
+    title: "Research Grant, $5,000 in API credits",
+    organization: "Pangram Labs",
+    link: "https://www.pangram.com/"
+  },
   {
     type: "Grant",
     title: "Eagle SPUR Research Grant",
@@ -55,6 +70,18 @@ export const honors = [
   }
 ];
 
+// Peer review, shown under Honors on the full site and as its own section on /simple.
+export const reviewing = [
+  {
+    role: "Reviewer",
+    venues: "ICLR 2027 (including emergency reviews), AAAI-27, ACM Transactions on Intelligent Systems and Technology",
+  },
+  {
+    role: "Secondary reviewer (student)",
+    venues: "ACL Rolling Review, May and October 2026",
+  },
+];
+
 export default function Honors() {
   return (
     <div className="mt-8">
@@ -85,6 +112,15 @@ export default function Honors() {
           );
         })}
       </div>
+      <h2 className="text-2xl font-bold mt-12 mb-6 text-ink-dark">Reviewing</h2>
+      <ul className="space-y-2 text-sm text-ink-dark">
+        {reviewing.map((r) => (
+          <li key={r.role}>
+            <span className="font-medium">{r.role}:</span>
+            <span className="text-ink-muted"> {r.venues}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
